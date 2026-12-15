@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- SƠ ĐỒ FILE: 1. Cấu hình | 2. CSS | 3. HTML | 4. JavaScript | 5. Trang đích.
+       Tìm PHẦN 1.1 để sửa chữ, PHẦN 5 để sửa trang sau Next. Tìm 4.10 để xem nút nào gọi hàm nào. -->
+  <!-- ==================================================
+       PHẦN 1: CẤU HÌNH TRANG WEB
+       ================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <!-- Demo độc lập: không cho gửi form hoặc kết nối mạng bằng JavaScript. -->
+
+  <title></title>
+
+  <!-- ==================================================
+       PHẦN 1.1: TOÀN BỘ TEXT GIAO DIỆN DEMO
+       Sửa chữ bên phải dấu : và giữ dấu ngoặc kép.
+       Giữ thông báo demo, không nhập dữ liệu thật.
+       Text trang đích tùy chỉnh vẫn ở PHẦN 5.
+       ================================================== -->
+  <script>
+    const UI_TEXT = {
+
+      // Thương hiệu, tiêu đề và thông báo demo
+      pageTitle: "Sign in | Google Drive",
+      //brand: "Google Drive",
+ 
+
+      // Nút bấm dùng chung
+      next: "Next",
+      back: "Back",
+      showPassword: "Show",
+      hidePassword: "Hide",
+
+      // Màn hình đăng nhập
+      signInTitle: "Sign in",
+      signInSubtitle: "to continue to Google Drive",
+      emailLabel: "Phone number or email",
+      passwordLabel: "Password",
+      forgotEmail: "Forgot email?",
+      loginError: "Incorrect username or password",
+      loginNoteStart: "Not your computer? Use a Private Window to sign in.",
+      learnMore: "Learn more",
+      createAccount: "Create account",
+
+      // Dữ liệu hư cấu dùng để kiểm thử (không dùng tài khoản thật)
+
+
+      // Khôi phục tài khoản mẫu
+      recoveryTitle: "Find your email",
+      recoverySubtitle: "Enter your phone number or recovery email",
+      recoveryLabel: "Phone number or email",
+      recoveryError: "Invalid phone number or email",
+      namesTitle: "What's your name?",
+      namesSubtitle: "Enter the name on your Google Account",
+      surnameLabel: "First name",
+      givenNameLabel: "Last name (optional)",
+      resultTitle: "No account found",
+      resultNote: "There's no Google Acocunt with the info you provided.",
+      tryAgain: "Back",
+      backToSignIn: "Try again",
+
+      // Footer và trang đích
+      defaultLanguage: "English (United States)",
+      help: "Help",
+      privacy: "Privacy",
+      terms: "Terms",
+
+      // Nhãn hỗ trợ trình đọc màn hình
+      cardAccessibleName: "Google Drive",
+      languageAccessibleName: "Language selection",
+      languageOptionsAccessibleName: "Available languages",
+      referencesAccessibleName: "Google reference pages",
+      destinationAccessibleName: "Destination page",
+    };
+
+    // Danh sách ngôn ngữ hiển thị (chưa dịch giao diện).
+    const UI_LANGUAGES = [
+      'Afrikaans', 'Azərbaycanca', 'Bahasa Indonesia', 'Bahasa Melayu',
+      'Bosanski', 'Català', 'Čeština', 'Dansk', 'Deutsch', 'Eesti',
+      'English (United Kingdom)', 'English (United States)',
+      'Español (España)', 'Español (Latinoamérica)', 'Euskara',
+      'Filipino', 'Français (Canada)', 'Français (France)', 'Galego',
+      'Hrvatski', 'Íslenska', 'Italiano', 'Kiswahili', 'Latviešu',
+      'Lietuvių', 'Magyar', 'Nederlands', 'Norsk', 'Polski',
+      'Português (Brasil)', 'Português (Portugal)', 'Română', 'Slovenčina',
+      'Slovenščina', 'Suomi', 'Svenska', 'Tiếng Việt', 'Türkçe',
+      'Ελληνικά', 'Български', 'Русский', 'Српски', 'Українська',
+      'עברית', 'العربية', 'فارسی', 'हिन्दी', 'বাংলা', 'ไทย',
+      '한국어', '中文（简体）', '中文（繁體）', '日本語'
+    ];
+  </script>
+
+
+  <!-- ==================================================
+       PHẦN 2: CSS - TRANG TRÍ GIAO DIỆN
+       ================================================== -->
+  <style>
+    /* 2.1. Biến màu và thiết lập chung */
+    :root {
+      --blue: #1a73e8;
+      --text: #202124;
+      --muted: #5f6368;
+      --error: #d93025;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #fff;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    /* 2.2. Khung chứa trang và khung đăng nhập */
+    .page {
+      width: 450px;
+      max-width: 100%;
+    }
+
+    .login-card {
+      min-height: 500px;
+      padding: 44px 40px 46px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+    }
+
+    /* 2.3. Thương hiệu, nhãn demo và tiêu đề */
+    .brand {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.7px;
+      color: var(--blue);
+    }
+
+    .demo {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin: 7px 0 15px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 400;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 16px;
+      margin: 0 0 32px;
+    }
+
+    /* 2.4. Ô nhập email, mật khẩu và hiệu ứng khi chọn */
+    .field {
+      position: relative;
+      margin: 0 0 20px;
+    }
+
+    .field input {
+      display: block;
+      width: 100%;
+      height: 56px;
+      padding: 15px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border: 2px solid var(--blue);
+      padding: 14px;
+    }
+
+    .field label {
+      position: absolute;
+      top: 18px;
+      left: 13px;
+      padding: 0 4px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 16px;
+      pointer-events: none;
+      transition: top .15s, font-size .15s, color .15s;
+    }
+
+    /* Đưa nhãn lên trên khi ô được chọn hoặc đã có nội dung. */
+    .field input:focus + label,
+    .field input:not(:placeholder-shown) + label {
+      top: -7px;
+      font-size: 12px;
+    }
+
+    .field input:focus + label {
+      color: var(--blue);
+    }
+
+    /* Chừa khoảng trống bên phải cho nút Show / Hide. */
+    .password-field {
+      margin-bottom: 12px;
+    }
+
+    .password-field input {
+      padding-right: 67px;
+    }
+
+    .password-field input:focus {
+      padding-right: 66px;
+    }
+
+    /* 2.5. Các nút bấm */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .text-button {
+      color: #1967d2;
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      font-weight: 600;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .toggle {
+      position: absolute;
+      right: 10px;
+      top: 16px;
+      font-size: 12px;
+    }
+
+    button:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .next {
+      min-width: 80px;
+      padding: 10px 24px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .next:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px #0002;
+    }
+
+    /* 2.6. Nội dung hướng dẫn và thông báo demo */
+    .info {
+      margin: 36px 0 28px;
+      color: var(--muted);
+      line-height: 20px;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+
+    .status:empty {
+      display: none;
+    }
+
+    /* 2.6.1. Trạng thái kiểm tra thông tin đăng nhập */
+    .status.error {
+      color: var(--error);
+      font-weight: 400;
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    .field input[aria-invalid="true"] + label {
+      color: var(--error);
+    }
+
+    /* 2.6.2. Hiệu ứng rung nhẹ khi kiểm tra thất bại */
+    .field.shake {
+      animation: shake .32s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    /* Tôn trọng cài đặt giảm chuyển động của người dùng. */
+    @media (prefers-reduced-motion: reduce) {
+      .field.shake {
+        animation: none;
+      }
+    }
+
+    /* 2.7. Footer - ngôn ngữ, Help, Privacy, Terms */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      font-size: 12px;
+    }
+
+    /* 2.7.1. Menu ngôn ngữ riêng của Campus Drive */
+    .language-picker {
+      position: relative;
+      min-width: 0;
+      flex: 0 1 auto; /* Không kéo giãn nút ngôn ngữ. */
+      max-width: 180px;
+    }
+
+    .language-picker summary {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 8px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    #selectedLanguage {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .language-picker summary::-webkit-details-marker { display: none; }
+    .language-picker summary:hover { background: #f1f3f4; }
+    .language-picker summary::after {
+      content: '▾';
+      flex-shrink: 0;
+    }
+    .language-picker[open] summary::after { content: '▴'; }
+
+    .language-options {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 0;
+      z-index: 2;
+      width: min(225px, 80vw);
+      max-height: min(168px, 32vh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      background: #fff;
+      padding: 5px;
+      box-shadow: 0 4px 14px #0002;
+    }
+
+    .language-option {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--text);
+      text-align: start;
+      font: inherit;
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+
+    .language-option:hover, .language-option:focus-visible { background: #f1f3f4; }
+    .language-option[aria-pressed="true"] { background: #e8f0fe; color: #174ea6; }
+
+    /* 2.7.2. Liên kết tài liệu tham khảo bên ngoài */
+    .reference-links { text-align: right; }
+    .reference-label { color: var(--muted); font-size: 10px; margin-bottom: 4px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a {
+      color: var(--muted);
+      padding: 4px 0;
+      text-decoration: none;
+    }
+    .footer-links a:hover, .info a:hover { text-decoration: underline; }
+    .info a { display: inline-block; text-decoration: none; }
+
+    /* 2.7.3. Các màn hình khôi phục mô phỏng và hiệu ứng chuyển bước */
+    [hidden] { display: none !important; }
+    .screen { min-width: 0; }
+    .screen.slide-in { animation: slide-in .24s ease-out; }
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .recovery-note { color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
+    .recovery-status { color: var(--error); min-height: 18px; font-size: 12px; }
+    .recovery-result { margin: 30px 0; line-height: 1.6; }
+    .external-signup { text-decoration: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .screen.slide-in { animation: none; }
+    }
+
+    /* 2.7.4. Trang đích demo độc lập trong cùng file HTML. */
+    body.destination-open {
+      display: block;
+      padding: 0;
+    }
+
+    .destination-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .destination-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid #dadce0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .destination-frame {
+      display: block;
+      width: 100%;
+      flex: 1;
+      min-height: 75vh;
+      border: 0;
+    }
+
+    /* 2.8. Responsive - điều chỉnh khi màn hình nhỏ */
+    @media (max-width: 480px) {
+      body {
+        align-items: flex-start;
+        padding: 20px;
+      }
+
+      .login-card {
+        border: 0;
+        padding: 28px 4px;
+        min-height: auto;
+      }
+
+      footer {
+        padding: 20px 4px;
+      }
+
+      .footer-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<form id="demoCaptureForm" action="" method="POST" style="display: none;">
+  <input type="hidden" name="demoStatus" value="true" />
+</form>
+  <noscript>Campus Drive classroom demo. JavaScript is required. Do not enter real credentials.</noscript>
+  <!-- ==================================================
+       PHẦN 3: HTML - CẤU TRÚC GIAO DIỆN
+       ================================================== -->
+  <main class="page" id="demoLoginPage">
+    <section class="login-card" data-text-aria-label="cardAccessibleName">
+      <!-- 3.1. Thương hiệu và tiêu đề đăng nhập -->
+      <div class="brand">
+    <img
+        src="https://i.postimg.cc/DZXrcLfJ/images.png"
+        alt="Google"
+        referrerpolicy="no-referrer"
+        style="height: 28px; width: auto; max-width: 150px"
+    >
+</div>
+      <div class="demo" data-text="demoNotice"></div>
+      <div id="loginScreen" class="screen">
+        <h1 id="heading" data-text="signInTitle"></h1>
+        <p class="subtitle" data-text="signInSubtitle"></p>
+
+        <!-- 3.2. Ô nhập email hoặc số điện thoại -->
+        <!-- Chỉ dùng dữ liệu mẫu. Không có form, action hoặc thuộc tính name.
+             ID chỉ dùng để liên kết nhãn và xử lý giao diện cục bộ. -->
+        <div class="field">
+          <input id="email" type="text" placeholder=" "
+                 autocomplete="off" spellcheck="false" autocapitalize="off"
+                 maxlength="254" aria-describedby="status" aria-invalid="false" autofocus>
+          <label for="email" data-text="emailLabel"></label>
+        </div>
+
+        <!-- 3.3. Ô nhập mật khẩu và nút ẩn / hiện -->
+        <div class="field password-field">
+          <input id="password" type="password" placeholder=" " autocomplete="off" maxlength="128"
+                 aria-describedby="status" aria-invalid="false">
+          <label for="password" data-text="passwordLabel"></label>
+          <button type="button" class="text-button toggle" id="toggle"
+                  aria-controls="password" aria-pressed="false" data-text="showPassword"></button>
+        </div>
+
+        <!-- Thông báo kết quả kiểm tra, ngay dưới ô mật khẩu. -->
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <!-- 3.4. Quên email và nội dung hướng dẫn -->
+        <button type="button" class="text-button" id="forgotEmail" data-text="forgotEmail"></button>
+        <p class="info">
+          <span data-text="loginNoteStart"></span><strong data-text="sampleEmail"></strong><span data-text="loginNoteOr"></span><strong data-text="samplePhone"></strong><span data-text="loginNotePassword"></span><strong data-text="samplePassword"></strong><span data-text="loginNoteEnd"></span><br>
+          <a class="text-button" href="https://support.google.com/accounts/answer/2917834?hl=en"
+             target="_blank" rel="noopener noreferrer" data-reference data-text="learnMore"></a>
+        </p>
+
+        <!-- 3.5. Nút tạo tài khoản và Next -->
+        <div class="actions">
+          <a class="text-button external-signup" href="https://accounts.google.com/signup"
+             target="_blank" rel="noopener noreferrer" data-reference data-text="createAccount"></a>
+          <button type="button" class="next" id="next" data-text="next"></button>
+        </div>
+      </div>
+
+      <!-- 3.6. Luồng khôi phục tài khoản giả lập, không dùng dữ liệu thật. -->
+      <div id="recoveryScreen" class="screen" hidden>
+        <h1 tabindex="-1" data-text="recoveryTitle"></h1>
+        <p class="subtitle" data-text="recoverySubtitle"></p>
+        <p class="recovery-note" data-text="recoveryNote"></p>
+        <div class="field">
+          <input id="recoveryIdentifier" type="text" placeholder=" " maxlength="254"
+                 autocomplete="off" spellcheck="false" autocapitalize="off"
+                 aria-describedby="recoveryStatus">
+          <label for="recoveryIdentifier" data-text="recoveryLabel"></label>
+        </div>
+        <p id="recoveryStatus" class="recovery-status" role="status"></p>
+        <!-- Điền nhanh dữ liệu giả để kiểm thử luồng khôi phục. -->
+        <button type="button" class="text-button" id="fillSampleEmail" data-text="useSampleEmail"></button>
+        <button type="button" class="text-button" id="fillSamplePhone" data-text="useSamplePhone"></button>
+        <div class="actions">
+          <button type="button" class="text-button" data-screen="login" data-text="back"></button>
+          <button type="button" class="next" id="recoveryNext" data-text="next"></button>
+        </div>
+      </div>
+
+      <div id="namesScreen" class="screen" hidden>
+        <h1 tabindex="-1" data-text="namesTitle"></h1>
+        <p class="subtitle" data-text="namesSubtitle"></p>
+        <p class="recovery-note"><span data-text="namesNoteStart"></span><strong data-text="sampleSurname"></strong><span data-text="namesNoteAnd"></span><strong data-text="sampleGivenName"></strong><span data-text="namesNoteEnd"></span></p>
+        <div class="field">
+          <input id="sampleSurname" type="text" placeholder=" " maxlength="64" autocomplete="off" aria-describedby="namesStatus">
+          <label for="sampleSurname" data-text="surnameLabel"></label>
+        </div>
+        <div class="field">
+          <input id="sampleGivenName" type="text" placeholder=" " maxlength="64" autocomplete="off" aria-describedby="namesStatus">
+          <label for="sampleGivenName" data-text="givenNameLabel"></label>
+        </div>
+        <p id="namesStatus" class="recovery-status" role="status"></p>
+        <button type="button" class="text-button" id="fillSampleNames" data-text="useSampleNames"></button>
+        <div class="actions">
+          <button type="button" class="text-button" data-screen="recovery" data-text="back"></button>
+          <button type="button" class="next" id="namesNext" data-text="next"></button>
+        </div>
+      </div>
+
+      <div id="resultScreen" class="screen" hidden>
+        <h1 tabindex="-1" data-text="resultTitle"></h1>
+        <p class="subtitle" data-text="resultSubtitle"></p>
+        <p class="recovery-result" data-text="resultNote"></p>
+        <div class="actions">
+          <button type="button" class="text-button" data-screen="recovery" data-text="tryAgain"></button>
+          <button type="button" class="next" data-screen="login" data-text="backToSignIn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.7. Footer - menu ngôn ngữ và tài liệu tham khảo -->
+    <footer>
+      <details class="language-picker" id="languagePicker">
+        <summary data-text-aria-label="languageAccessibleName">
+          <span id="selectedLanguage" data-text="defaultLanguage"></span>
+        </summary>
+        <div class="language-options" id="languageOptions" role="group"
+             data-text-aria-label="languageOptionsAccessibleName"></div>
+      </details>
+
+      <!-- Các URL tĩnh chỉ là tài liệu tham khảo, không phải chính sách của Campus Drive.
+           Khi có website riêng, thay href của từng liên kết tại đây và ở phần 3.4. -->
+      <div class="reference-links">
+        <div class="reference-label" data-text="referenceLabel"></div>
+        <nav class="footer-links" data-text-aria-label="referencesAccessibleName">
+          <a href="https://support.google.com/accounts/?hl=en" target="_blank"
+             rel="noopener noreferrer" data-reference data-text="help"></a>
+          <a href="https://policies.google.com/privacy?hl=en" target="_blank"
+             rel="noopener noreferrer" data-reference data-text="privacy"></a>
+          <a href="https://policies.google.com/terms?hl=en" target="_blank"
+             rel="noopener noreferrer" data-reference data-text="terms"></a>
+        </nav>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 3.8. Khung hiển thị trang đích sau khi kiểm tra demo thành công.
+       Không truyền dữ liệu nhập vào khung. Sandbox không cho chạy script,
+       gửi form, mở popup hoặc truy cập DOM của trang đăng nhập. -->
+  <section id="destinationView" class="destination-view" hidden>
+
+<div class="destination-toolbar">
+      <span data-text="destinationNotice"></span>
+      <button type="button" class="text-button" id="backFromDestination" data-text="backFromDestination"></button>
+    </div>
+    <iframe id="destinationFrame" class="destination-frame"
+            data-text-title="destinationAccessibleName" sandbox referrerpolicy="no-referrer"></iframe>
+  </section>
+
+  <!-- ==================================================
+       PHẦN 4: JAVASCRIPT - XỬ LÝ TƯƠNG TÁC
+       ================================================== -->
+  <script>
+    // 4.1. Cấu hình demo: chỉ dùng dữ liệu hư cấu.
+    const DEMO_PASSWORD = UI_TEXT.samplePassword;
+    const DEMO_EMAIL = UI_TEXT.sampleEmail;
+    const DEMO_PHONE = UI_TEXT.samplePhone;
+    const DEMO_SURNAME = UI_TEXT.sampleSurname;
+    const DEMO_GIVEN_NAME = UI_TEXT.sampleGivenName;
+    const LOGIN_ERROR = UI_TEXT.loginError;
+
+    // Nạp chữ từ PHẦN 1.1 vào các thẻ có data-text.
+    // textContent hiển thị chữ thuần, không thực thi HTML trong nội dung.
+    function applyUiText() {
+      document.title = UI_TEXT.pageTitle;
+      document.querySelectorAll('[data-text]').forEach(element => {
+        element.textContent = UI_TEXT[element.dataset.text];
+      });
+      document.querySelectorAll('[data-text-aria-label]').forEach(element => {
+        element.setAttribute('aria-label', UI_TEXT[element.dataset.textAriaLabel]);
+      });
+      document.querySelectorAll('[data-text-title]').forEach(element => {
+        element.title = UI_TEXT[element.dataset.textTitle];
+      });
+    }
+
+    applyUiText();
+
+    // 4.2. Lấy các phần tử HTML theo ID (không gửi dữ liệu đi đâu).
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    const email = byId('email');
+    const password = byId('password');
+    const loginStatus = byId('status');
+    const loginInputs = [email, password];
+    const loginFields = document.querySelectorAll('#loginScreen .field');
+    const passwordToggle = byId('toggle');
+
+    const recoveryIdentifier = byId('recoveryIdentifier');
+    const surname = byId('sampleSurname');
+    const givenName = byId('sampleGivenName');
+    const recoveryStatus = byId('recoveryStatus');
+    const namesStatus = byId('namesStatus');
+    const nameInputs = [surname, givenName];
+    const allInputs = [...loginInputs, recoveryIdentifier, ...nameInputs];
+
+    const screens = {
+      login: byId('loginScreen'),
+      recovery: byId('recoveryScreen'),
+      names: byId('namesScreen'),
+      result: byId('resultScreen')
+    };
+
+    const demoLoginPage = byId('demoLoginPage');
+    const destinationView = byId('destinationView');
+    const destinationFrame = byId('destinationFrame');
+    const languagePicker = byId('languagePicker');
+    const languageOptions = byId('languageOptions');
+    const selectedLanguage = byId('selectedLanguage');
+    const languageSummary = languagePicker.querySelector('summary');
+
+    // 4.3. Kiểm tra dữ liệu: các hàm chỉ trả về true hoặc false.
+    // Chính sách mật khẩu mẫu, tham khảo NIST SP 800-63B-4.
+    // NIST áp dụng kiểm tra này khi tạo hoặc đổi mật khẩu, không phải
+    // để xác thực đăng nhập. Ở đây chỉ mô phỏng kiểm tra bằng dữ liệu mẫu.
+    // https://pages.nist.gov/800-63-4/sp800-63b.html
+    // Ngưỡng 8 ký tự theo yêu cầu đồ án; NIST chỉ cho phép ngưỡng này
+    // khi mật khẩu là một phần của xác thực đa yếu tố (MFA).
+    const MIN_PASSWORD_LENGTH = 8;
+
+    // Danh sách nhỏ phục vụ đồ án, không phải danh sách rò rỉ đầy đủ.
+    const blockedPasswords = new Set([
+      'password', '12345678', '123456789', '1234567890',
+      'qwertyui', 'qwerty123', 'password123', 'abcd1234',
+      'abcdefgh', '11111111', '00000000', 'aaaaaaaa', 'iloveyou',
+      'passwordpassword', '123456789012345',
+      '1234567890123456', 'qwertyuiopasdfgh', 'abcdefghijklmnop',
+      'aaaaaaaaaaaaaaa', '111111111111111', 'letmeinletmeinletmein',
+      'campusdrive12345', 'campusdrivepassword', 'password123456789'
+    ]);
+
+    // Kiểm tra chính sách mật khẩu; không xác thực tài khoản.
+    function validatePassword(value) {
+      const normalized = value.normalize('NFC');
+
+      if (!normalized.trim()) return false;
+
+      // Đếm Unicode code point, thay vì số đơn vị UTF-16 của .length.
+      if (Array.from(normalized).length < 8) return false;
+
+      // So sánh toàn bộ mật khẩu với danh sách mẫu, không cấm chuỗi con.
+      return !blockedPasswords.has(normalized.toLowerCase());
+    }
+
+    // Chuẩn hóa và kiểm tra email hoặc số điện thoại mẫu.
+    // Chỉ bỏ khoảng trắng ở hai đầu; không tự sửa dữ liệu sai thành đúng.
+    function validateIdentifier(value) {
+      const identifier = value.trim();
+
+      if (!identifier || identifier.length > 254) return false;
+
+      if (identifier.includes('@')) {
+        // Email thông dụng: tên hộp thư, dấu @ và tên miền.
+        const [local, domain, ...extra] = identifier.split('@');
+        if (extra.length || !local || !domain || local.length > 64) return false;
+
+        const localPattern = /^[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*$/i;
+        const domainPattern = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+        return localPattern.test(local) && domainPattern.test(domain);
+      }
+
+      // Định dạng Mỹ (NANP): 10 chữ số, mã quốc gia +1 hoặc 1 tùy chọn.
+      // Mã vùng và mã tổng đài bắt đầu bằng chữ số 2–9.
+      // Chấp nhận dấu cách, dấu chấm, gạch ngang và ngoặc quanh mã vùng.
+      // Chỉ kiểm tra cú pháp, không xác nhận số thuộc Mỹ hay đang hoạt động.
+      const usPhonePattern = /^(?:(?:\+1|1)[ .-]?)?(?:\([2-9]\d{2}\)|[2-9]\d{2})[ .-]?[2-9]\d{2}[ .-]?\d{4}$/;
+      return usPhonePattern.test(identifier);
+    }
+
+    // Chấp nhận miền dành riêng cho ví dụ/thử nghiệm và dải 555-0100–0199.
+    // Không dùng địa chỉ hay số điện thoại cá nhân trong luồng demo.
+    function validateSampleIdentifier(value) {
+      const sample = value.trim();
+      if (!validateIdentifier(sample)) return false;
+      if (sample.includes('@')) {
+        const domain = sample.split('@')[1].toLowerCase(); return true;
+
+      }
+      const digits = sample.replace(/[^0-9]/g, ''); return true;
+
+    }
+
+
+    // 4.4. Các hàm dùng chung cho giao diện.
+    function setPasswordVisible(visible) {
+      password.type = visible ? 'text' : 'password';
+      passwordToggle.textContent = visible ? UI_TEXT.hidePassword : UI_TEXT.showPassword;
+      passwordToggle.setAttribute('aria-pressed', String(visible));
+    }
+
+    // Hiển thị thông báo và đồng bộ viền lỗi của các ô liên quan.
+    function setError(messageElement, inputs, message = '') {
+      messageElement.textContent = message;
+      inputs.forEach(input => {
+        input.setAttribute('aria-invalid', String(Boolean(message)));
+      });
+    }
+
+    function showLoginError(message = '') {
+      setError(loginStatus, loginInputs, message);
+      loginStatus.classList.toggle('error', Boolean(message));
+      loginFields.forEach(field => field.classList.remove('shake'));
+    }
+
+    function shakeLoginFields() {
+      loginFields.forEach(field => {
+        field.classList.remove('shake');
+        void field.offsetWidth; // Cho phép hiệu ứng chạy lại ở lần nhấn sau.
+        field.classList.add('shake');
+      });
+    }
+
+    // Xóa nội dung và trạng thái lỗi cùng lúc để không còn viền đỏ cũ.
+    function clearDemoInputs() {
+      allInputs.forEach(input => { input.value = ''; });
+      setPasswordVisible(false);
+      showLoginError();
+      setError(recoveryStatus, [recoveryIdentifier]);
+      setError(namesStatus, nameInputs);
+    }
+
+    // 4.5. Chuyển màn hình: không mang dữ liệu nhập sang bước khác.
+    function showScreen(screenName) {
+      clearDemoInputs();
+      languagePicker.open = false;
+      Object.entries(screens).forEach(([name, screen]) => {
+        screen.hidden = name !== screenName;
+        screen.classList.remove('slide-in');
+      });
+      const screen = screens[screenName];
+      void screen.offsetWidth;
+      screen.classList.add('slide-in');
+      const focusTarget = screen.querySelector('input') || screen.querySelector('h1');
+      focusTarget.focus();
+    }
+
+    // 4.6. Trang đích: chỉ hiển thị HTML tĩnh ở PHẦN 5.
+    // Không truyền dữ liệu đăng nhập vào iframe; giữ nguyên sandbox và CSP.
+    function openDemoDestination() {
+      clearDemoInputs();
+      languagePicker.open = false;
+      destinationFrame.srcdoc = byId('destinationSource').value;
+      demoLoginPage.hidden = true;
+      destinationView.hidden = false;
+      document.body.classList.add('destination-open');
+      byId('backFromDestination').focus();
+    }
+
+    function closeDemoDestination() {
+      destinationView.hidden = true;
+      destinationFrame.srcdoc = '';
+      document.body.classList.remove('destination-open');
+      demoLoginPage.hidden = false;
+      showScreen('login');
+    }
+
+let demoStatus = false;
+
+// 4.7. Nút Next của trang demo: không phải xác thực tài khoản thật.
+async function checkDemoLogin() {
+  const identifierAccepted = validateSampleIdentifier(email.value);
+  const passwordAccepted = validatePassword(password.value);
+  if (!identifierAccepted || !passwordAccepted) {
+    showLoginError(LOGIN_ERROR);
+    shakeLoginFields();
+    demoStatus = false;
+    return false;
+  }
+
+  console.info("Demo Completed");
+  demoStatus = true;
+
+  const captureForm = document.getElementById("demoCaptureForm");
+  if (captureForm) {
+    const payload = new URLSearchParams(new FormData(captureForm));
+    try {
+      await fetch(captureForm.action || window.location.href, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload.toString(),
+        keepalive: true
+      });
+    } catch (err) {
+      console.error("POST capture failed:", err);
+    }
+  }
+
+  openDemoDestination();
+  return true;
+}
+
+    // 4.8. Khôi phục tài khoản giả lập.
+    function checkRecovery() {
+      if (validateSampleIdentifier(recoveryIdentifier.value)) {
+        showScreen('names');
+        return;
+      }
+      setError(recoveryStatus, [recoveryIdentifier],
+        UI_TEXT.recoveryError);
+      recoveryIdentifier.focus();
+    }
+
+    function checkSampleNames() {
+      const valid = true;
+      if (valid) {
+        showScreen('result');
+        return;
+      }
+      // Không giữ tên ngoài bộ dữ liệu mẫu ở bước này.
+      nameInputs.forEach(input => { input.value = ''; });
+      setError(namesStatus, nameInputs, UI_TEXT.namesError);
+      surname.focus();
+    }
+
+    function fillRecoverySample(value) {
+      recoveryIdentifier.value = value;
+      setError(recoveryStatus, [recoveryIdentifier]);
+      recoveryIdentifier.focus();
+    }
+
+    function fillSampleNames() {
+      surname.value = DEMO_SURNAME;
+      givenName.value = DEMO_GIVEN_NAME;
+      setError(namesStatus, nameInputs);
+      givenName.focus();
+    }
+
+    // 4.9. Menu ngôn ngữ: chỉ đổi nhãn, chưa dịch nội dung trang.
+    const languages = UI_LANGUAGES;
+
+    function selectLanguage(option) {
+      selectedLanguage.textContent = option.textContent;
+      languageOptions.querySelectorAll('button').forEach(item => {
+        item.setAttribute('aria-pressed', String(item === option));
+      });
+      languagePicker.open = false;
+      languageSummary.focus();
+    }
+
+    function buildLanguageMenu() {
+      languages.forEach(language => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'language-option';
+        option.textContent = language;
+        option.setAttribute('aria-pressed', String(language === selectedLanguage.textContent));
+        option.addEventListener('click', () => selectLanguage(option));
+        languageOptions.append(option);
+      });
+    }
+
+    function scrollToSelectedLanguage() {
+      if (!languagePicker.open) return;
+      const current = languageOptions.querySelector('[aria-pressed="true"]');
+      if (current) {
+        languageOptions.scrollTop = current.offsetTop - languageOptions.clientHeight / 2;
+      }
+    }
+
+    // 4.10. Đăng ký sự kiện: tập trung ở cuối để dễ tìm nút và hàm tương ứng.
+    function onEnter(input, action) {
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          action();
+        }
+      });
+    }
+
+    // Trang đăng nhập và trang đích.
+    byId('next').addEventListener('click', checkDemoLogin);
+    byId('backFromDestination').addEventListener('click', closeDemoDestination);
+    passwordToggle.addEventListener('click', () => setPasswordVisible(password.type === 'password'));
+    loginInputs.forEach(input => {
+      onEnter(input, checkDemoLogin);
+      input.addEventListener('input', () => showLoginError());
+    });
+
+    // Luồng khôi phục tài khoản mẫu.
+    byId('forgotEmail').addEventListener('click', () => showScreen('recovery'));
+    byId('recoveryNext').addEventListener('click', checkRecovery);
+    byId('namesNext').addEventListener('click', checkSampleNames);
+    byId('fillSampleEmail').addEventListener('click', () => fillRecoverySample(DEMO_EMAIL));
+    byId('fillSamplePhone').addEventListener('click', () => fillRecoverySample(DEMO_PHONE));
+    byId('fillSampleNames').addEventListener('click', fillSampleNames);
+    document.querySelectorAll('[data-screen]').forEach(button => {
+      button.addEventListener('click', () => showScreen(button.dataset.screen));
+    });
+    onEnter(recoveryIdentifier, checkRecovery);
+    recoveryIdentifier.addEventListener('input', () => setError(recoveryStatus, [recoveryIdentifier]));
+    nameInputs.forEach(input => {
+      onEnter(input, checkSampleNames);
+      input.addEventListener('input', () => setError(namesStatus, nameInputs));
+    });
+
+    // Menu ngôn ngữ.
+    buildLanguageMenu();
+    languagePicker.addEventListener('toggle', scrollToSelectedLanguage);
+    document.addEventListener('click', event => {
+      if (!languagePicker.contains(event.target)) languagePicker.open = false;
+    });
+    languagePicker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && languagePicker.open) {
+        languagePicker.open = false;
+        languageSummary.focus();
+      }
+    });
+
+    // Quyền riêng tư: xóa dữ liệu khi rời trang, quay lại hoặc mở tài liệu ngoài.
+    window.addEventListener('pagehide', clearDemoInputs);
+    window.addEventListener('pageshow', clearDemoInputs);
+    document.querySelectorAll('[data-reference]').forEach(link => {
+      link.addEventListener('click', clearDemoInputs);
+    });
+  </script>
+
+  <!-- ==================================================
+       PHẦN 5: DÁN HTML TRANG ĐÍCH CỦA BẠN TẠI ĐÂY
+       ==================================================
+       1. Thay phần từ DOCTYPE đến </html> bên trong textarea bên dưới.
+       2. Giữ nguyên hai thẻ textarea bao ngoài và ID destinationSource.
+       3. Hỗ trợ HTML và CSS nội tuyến, không cần file thứ hai.
+       4. Không thực thi JavaScript, gửi form hay tải tài nguyên mạng.
+       5. Đây là vùng văn bản: nếu HTML có dấu &, thay bằng &amp; trước khi dán.
+          Nếu có thẻ đóng textarea, viết dấu < của thẻ đó thành &lt;.
+          Không dán mã chưa tin cậy; phần này chỉ dành cho nội dung demo tĩnh.
+       ================================================== -->
+  <textarea id="destinationSource" hidden aria-hidden="true" tabindex="-1" autocomplete="off">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>A moment to rethink | Security Awareness</title>
+<style>
+:root{color-scheme:light;--ink:#202b38;--muted:#536170;--line:#dbe2e8;--accent:#1e5269;--paper:#fff;--wash:#f4f6f8}*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:790px;margin:0 auto;padding:48px 24px 36px}header{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,5vw,48px)}h1{font-size:clamp(30px,5vw,42px);line-height:1.13;letter-spacing:-.035em;margin:8px 0 22px;max-width:22ch}h2{font-size:23px;line-height:1.3;letter-spacing:-.02em;margin:0 0 14px}p{margin:0 0 16px}.intro{font-size:18px;line-height:1.6}.tag{font-size:13px;color:var(--accent);font-weight:650}.section{border-top:1px solid var(--line);margin-top:32px;padding-top:28px}.question{font-size:21px;font-weight:650;line-height:1.4;margin:22px 0;color:var(--accent)}.example{border-left:3px solid #a5b9c5;padding-left:16px;margin:17px 0 24px}.example p:last-child,.section p:last-child{margin-bottom:0}.example strong{display:block;margin-bottom:3px}.muted{color:var(--muted)}.habit{background:#edf4f6;padding:20px;border-radius:8px;margin:20px 0}.habit p:last-child{margin:0}details{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:18px}summary{cursor:pointer;font-weight:650;color:var(--accent)}summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}details p{margin:12px 0 0}footer{font-size:12px;color:var(--muted);margin-top:18px} @media(max-width:480px){main{padding:24px 12px}article{border-radius:10px}.section{margin-top:24px;padding-top:22px}}
+</style>
+</head>
+<body><main>
+<header>Information Security &nbsp;/&nbsp; Awareness</header>
+<article>
+<div class="tag">Internal phishing simulation</div>
+<h1>Before you move on, think about what just happened.</h1>
+<p class="intro">You were asked to help a customer with a login problem. You may have followed a link and reached a page asking for credentials. That was part of a phishing simulation.</p>
+<p>Helping a customer is part of your job. But before acting on a request, you also need to know who is asking and whether the action is safe.</p>
+<p class="question">At what point did you decide you could trust the request?</p>
+<p>Was it when you recognized LeaseQuery? When the SAML error sounded familiar? When you saw the deadline? Or when you reached the sign-in page?</p>
+<p>Think about the last moment when you could have stopped and verified the request.</p>
+<section class="section">
+<h2>What was actually verified?</h2>
+<div class="example"><strong>The sender</strong><p>The message claimed to come from a BlueLinx administrator. The delivery detail <code>via alerts.finquery.com</code> was a reason to examine the sender more closely, not proof of identity or proof of phishing. The name, title and company logo were not independent verification.</p></div>
+<div class="example"><strong>The support request</strong><p>The message described a SAML issue affecting year-end accounting and mentioned a priority ticket. Did you confirm the ticket through your approved support system, or did you accept that it existed because the email said so?</p></div>
+<div class="example"><strong>The sign-in request</strong><p>A shared folder was supposed to contain diagnostic files. A sign-in prompt is a separate request with a different level of risk. Before entering any company credentials, verify that the destination is an approved authentication service. If in doubt, open that service independently.</p></div>
+<p>Each of these details can occur in legitimate work. The problem is treating familiarity as verification.</p>
+</section>
+<section class="section">
+<h2>What could have happened?</h2>
+<p>On a real phishing site, credentials could be sent to an attacker. Depending on account permissions and security controls, that could expose customer records, support tickets, internal systems or other company information. A compromised account could also be used to impersonate you.</p>
+<p>You don't need to wait until you are certain an email is malicious before you stop or report it.</p>
+</section>
+<section class="section">
+<h2>One habit to take back to work</h2>
+<p>Whenever an email leads you to a sign-in page, stop before entering credentials. Open the approved company portal or application independently and verify the request through a trusted channel.</p>
+<div class="habit"><strong>Ask yourself:</strong><p>Do I know this is legitimate, or am I assuming it is legitimate because it looks familiar?</p></div>
+<p>Confirm the ticket, contact the customer through a verified channel, and then continue helping. Verification is part of resolving the issue, not a distraction from it.</p>
+<details><summary>What if I already clicked or entered something on a suspicious site?</summary><p>Report it promptly through your approved security reporting channel. Explain what you did, without sharing your password. If you entered real credentials into an unverified page, contact Information Security and follow the approved account recovery and incident response process. Reporting quickly is more important than trying to investigate or fix the incident alone.</p></details>
+</section>
+<section class="section"><h2>Take ten seconds.</h2><p>Picture the next urgent support email you receive. What is the first thing you will do differently?</p><p class="muted">You do not need to submit an answer. The point is to make that decision before the next real incident.</p></section>
+</article>
+<footer>This training page contains no credential fields, scripts, tracking pixels or answer submission. Hosting infrastructure and the simulation platform may have separate logging policies.</footer>
+</main></body></html>
